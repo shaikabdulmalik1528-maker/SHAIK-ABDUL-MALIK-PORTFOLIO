@@ -183,18 +183,6 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_SITE_URL` | Optional | Canonical deployment URL used by `app/sitemap.ts` and `app/robots.ts`. |
 
 ---
-
-## Deployment on Vercel
-
-1. Push your repository to GitHub on the `main` branch.
-2. Open [Vercel](https://vercel.com) and click **Add New → Project**.
-3. Import **`shaikabdulmalik1528-maker/SHAIK-ABDUL-MALIK-PORTFOLIO`**.
-4. Keep **Next.js** as the Framework Preset (`npm run build`).
-5. Optionally add `GEMINI_API_KEY`, `GITHUB_TOKEN`, and `NEXT_PUBLIC_SITE_URL` in **Project Settings → Environment Variables**.
-6. Click **Deploy**.
-
----
-
 ## Connect
 
 <div align="center">
