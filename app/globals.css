@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-obsidian: #080303;
+  --bg-secondary: #110707;
+  --crimson-deep: #5b0712;
+  --crimson-primary: #ff2438;
+  --crimson-bright: #ff4d61;
+  --glass-bg: rgba(17, 7, 7, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #ffffff;
+  --text-secondary: #b8aeb0;
+  --text-muted: #766b6d;
+  --success-accent: #34d399;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #080303;
+  color: #ffffff;
+}
+
+body {
+  background-color: #080303;
+  color: #ffffff;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(255, 36, 56, 0.35);
+  color: #ffffff;
+}
+
+/* Custom ultra-dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080303;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 36, 56, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 36, 56, 0.6);
+}
+
+/* Glassmorphism & Mouse Spotlight surface */
+.glass-surface {
+  background: rgba(17, 7, 7, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    440px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(255, 36, 56, 0.16),
+    transparent 65%
+  );
+  opacity: var(--spotlight-opacity, 0);
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    340px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(255, 77, 97, 0.5),
+    transparent 60%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--spotlight-opacity, 0);
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
